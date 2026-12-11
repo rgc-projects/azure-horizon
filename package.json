@@ -1,0 +1,24 @@
+{
+  "name": "azure-horizon-supercar",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "rgc dev --target web",
+    "build": "tsc --noEmit && rgc build --target web",
+    "build:taptap": "tsc --noEmit && rgc build --target taptap",
+    "pack:taptap": "tsc --noEmit && rgc pack --target taptap",
+    "pack:android": "tsc --noEmit && rgc pack --target android",
+    "doctor": "rgc doctor",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@rgc/game-kit": "github:rgc-projects/rgc-game-kit#v0.1.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0"
+  }
+}

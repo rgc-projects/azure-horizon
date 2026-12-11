@@ -1,0 +1,15 @@
+name: Publish Web Game to Studio R2
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    uses: rgc-projects/rgc-game-kit/.github/workflows/reusable-publish-r2.yml@main
+    with:
+      game_id: azure-horizon
+      build_script: build
+      dist_dir: dist
+    secrets: inherit
