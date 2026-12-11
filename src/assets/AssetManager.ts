@@ -18,7 +18,7 @@ export class AssetManager {
 
   constructor() {
     this.draco = new DRACOLoader();
-    this.draco.setDecoderPath('/draco/');
+    this.draco.setDecoderPath('./draco/');
     this.draco.setDecoderConfig({ type: 'wasm' });
 
     this.loader = new GLTFLoader();
@@ -26,12 +26,13 @@ export class AssetManager {
   }
 
   loadGLB(url: string): Promise<GLTF> {
-    let promise = this.cache.get(url);
+    const resolvedUrl = url.startsWith('/') ? `.${url}` : url;
+    let promise = this.cache.get(resolvedUrl);
     if (!promise) {
       promise = new Promise<GLTF>((resolve, reject) => {
-        this.loader.load(url, resolve, undefined, reject);
+        this.loader.load(resolvedUrl, resolve, undefined, reject);
       });
-      this.cache.set(url, promise);
+      this.cache.set(resolvedUrl, promise);
     }
     return promise;
   }
